@@ -3462,6 +3462,15 @@ async function nlDifyUltima(){
   var d = (j && j.data) || [];
   return d.length ? d[d.length - 1] : null;
 }
+// texto final de uma mensagem do Dify; quando a conexao cai depois de a Liss usar uma ferramenta (ex.: gerar_teste),
+// o Dify grava a resposta so no "pensamento" final e deixa answer vazio: aqui pegamos de la para o cliente nao perder o teste
+function nlTextoMsg(u){
+  var a = String((u && u.answer) || "").trim();
+  if(a){ return a; }
+  var th = (u && u.agent_thoughts) || [];
+  for(var i = th.length - 1; i >= 0; i--){ var t = String((th[i] && th[i].thought) || "").trim(); if(t){ return t; } }
+  return "";
+}
 // a resposta caiu no caminho: confere se o Dify recebeu a pergunta e, se recebeu, espera a resposta ficar pronta e entrega
 async function nlDifyRecuperar(texto, desde){
   // ate ~30 s: se a resposta nao aparecer, e porque a conexao caiu antes e o Dify descartou; ai a pergunta e enviada de novo
@@ -3472,7 +3481,7 @@ async function nlDifyRecuperar(texto, desde){
     if(!mesma){ return null; }
     NL.difyPai = { conv: NL.difyConv, msg: u.id };
     try{ nlSalvar("netliss_liss_pai", NL.difyPai, 2592000000); }catch(e){}
-    var a = String(u.answer || "").trim();
+    var a = nlTextoMsg(u);
     if(a){ return { completo: a, resto: a, mostrou: false, recuperado: true }; }
     if(u.status === "error"){ return null; }
     await new Promise(function(ok){ setTimeout(ok, 3000); });
@@ -3494,7 +3503,7 @@ async function nlDifyPergunta(texto, aoBloco){
       var ult = await nlDifyUltima();
       if(ult && ult.id){
         // se a ultima e esta mesma pergunta que ficou sem resposta (a conexao caiu e o Dify descartou), pula ela
-        var vazia = !String(ult.answer || "").trim() && String(ult.query || "").trim() === String(texto || "").trim();
+        var vazia = !nlTextoMsg(ult) && String(ult.query || "").trim() === String(texto || "").trim();
         paiId = (vazia && ult.parent_message_id) ? ult.parent_message_id : ult.id;
       }
     }catch(e){}
