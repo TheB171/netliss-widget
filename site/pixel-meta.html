@@ -10,6 +10,18 @@ fbq('track','PageView');
   function primeiraPalavra(s){ s=String(s||''); var i=0; while(i<s.length && s.charCodeAt(i)<=32){ i++; } var j=i; while(j<s.length && s.charCodeAt(j)>32){ j++; } return s.substring(i,j); }
   function usuario(t){ var p=t.split('Usuário:'); if(p.length<2){ p=t.split('usuário:'); } return p.length<2 ? '' : primeiraPalavra(p[1]).split('🔑').join(''); }
   function valor(t){ var p=t.split('R$'); if(p.length<2){ return 0; } var s=primeiraPalavra(p[1]).split('.').join('').split(',').join('.'); var n=parseFloat(s); return isNaN(n) ? 0 : n; }
+  // Conversou com a Liss = Lead (1 por pessoa a cada 30 dias). E-mail digitado vira correspondencia avancada (a Meta criptografa).
+  var PIXEL='1088847870879372';
+  function aoEnviar(txt){
+    txt=String(txt||''); if(!txt.trim()){ return; }
+    var f=lerFeitos(); var ult=f['LEAD']||0;
+    if(Date.now()-ult > 2592000000){ marcar('LEAD'); fbq('track','Lead',{content_name:'conversa_liss'}); }
+    var w=primeiraPalavraComArroba(txt);
+    if(w && !jaFeito('EM:'+w)){ marcar('EM:'+w); try{ fbq('init', PIXEL, {em: w}); }catch(e){} }
+  }
+  function primeiraPalavraComArroba(t){ var partes=t.split(' '); for(var i=0;i<partes.length;i++){ var x=partes[i].trim().toLowerCase(); if(x.indexOf('@')>0 && x.indexOf('.')>x.indexOf('@')){ return x; } } return ''; }
+  document.addEventListener('click', function(ev){ try{ if(ev.target && ev.target.closest && ev.target.closest('#nl-enviar')){ var c=document.getElementById('nl-texto'); if(c){ aoEnviar(c.value); } } }catch(e){} }, true);
+  document.addEventListener('keydown', function(ev){ try{ if(ev.key==='Enter' && ev.target && ev.target.id==='nl-texto'){ aoEnviar(ev.target.value); } }catch(e){} }, true);
   var ultimoValor=0;
   function analisar(t){
     if(!t || t.length>3000){ return; }
@@ -18,17 +30,17 @@ fbq('track','PageView');
       var v=valor(t);
       if(v>0){ ultimoValor=v; try{ sessionStorage.setItem('nl_fb_valor', String(v)); }catch(e){}
         var kc='IC:'+v+':'+new Date().toDateString();
-        if(!jaFeito(kc)){ marcar(kc); fbq('track','InitiateCheckout',{value:v,currency:'BRL'}); } }
+        if(!jaFeito(kc)){ marcar(kc); fbq('track','InitiateCheckout',{value:v,currency:'BRL',content_name:'cobranca_gerada'}); } }
     }
     var u=usuario(t);
     if(!u){ return; }
     if(b.indexOf('teste grátis liberado')>-1){
-      var kl='L:'+u; if(!jaFeito(kl)){ marcar(kl); fbq('track','Lead',{content_name:'teste_gratis'}); }
+      var kl='L:'+u; if(!jaFeito(kl)){ marcar(kl); fbq('track','StartTrial',{content_name:'teste_gratis',value:0,currency:'BRL'}); }
     } else if(b.indexOf('pagamento')>-1 && (b.indexOf('confirmado')>-1 || b.indexOf('caiu')>-1 || b.indexOf('aprovado')>-1)){
       var kp='P:'+u;
       if(!jaFeito(kp)){
         var vv=ultimoValor; if(!vv){ try{ vv=parseFloat(sessionStorage.getItem('nl_fb_valor')||'0')||0; }catch(e){} }
-        marcar(kp); fbq('track','Purchase',{value:vv,currency:'BRL'});
+        marcar(kp); fbq('track','Purchase',{value:vv,currency:'BRL',content_name:'plano_netliss'});
       }
     }
   }
