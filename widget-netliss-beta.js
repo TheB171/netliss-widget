@@ -3362,19 +3362,10 @@ function nlBootWidget(){
   }, 3000);
 }
 
-// O site avisa a Liss do interesse do cliente (ex.: plano escolhido no simulador): abre o chat e já envia, sem o cliente digitar
+// Clique nos planos do site: só abre a Liss normalmente (recepção normal se for novo; continua de onde parou se já estiver conversando).
+// Regra do dono (26/11/2026): qualquer clique no site só abre o atendimento, sem mandar mensagem em nome do cliente.
 window.nlInteresse = function(texto){
   try{ nlAbrirChat("planos"); }catch(e){}
-  var tentativas = 0;
-  var t = setInterval(function(){
-    tentativas++;
-    var campo = document.getElementById("nl-texto");
-    if(campo && !NL.aguardando && !NL.encerrado){
-      clearInterval(t);
-      campo.value = String(texto || "").slice(0, 300);
-      try{ nlEnviarTexto(); }catch(e){}
-    } else if(tentativas > 40){ clearInterval(t); }
-  }, 300);
 };
 
 // Blindagem: funciona carregando antes OU depois da pagina abrir
