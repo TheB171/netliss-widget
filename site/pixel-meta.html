@@ -1,0 +1,41 @@
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1088847870879372');
+fbq('track','PageView');
+(function(){
+  var CHAVE='nl_fb_eventos';
+  function lerFeitos(){ try{ return JSON.parse(localStorage.getItem(CHAVE)||'{}'); }catch(e){ return {}; } }
+  function marcar(k){ try{ var f=lerFeitos(); f[k]=Date.now(); localStorage.setItem(CHAVE, JSON.stringify(f)); }catch(e){} }
+  function jaFeito(k){ return !!lerFeitos()[k]; }
+  function primeiraPalavra(s){ s=String(s||''); var i=0; while(i<s.length && s.charCodeAt(i)<=32){ i++; } var j=i; while(j<s.length && s.charCodeAt(j)>32){ j++; } return s.substring(i,j); }
+  function usuario(t){ var p=t.split('Usuário:'); if(p.length<2){ p=t.split('usuário:'); } return p.length<2 ? '' : primeiraPalavra(p[1]).split('🔑').join(''); }
+  function valor(t){ var p=t.split('R$'); if(p.length<2){ return 0; } var s=primeiraPalavra(p[1]).split('.').join('').split(',').join('.'); var n=parseFloat(s); return isNaN(n) ? 0 : n; }
+  var ultimoValor=0;
+  function analisar(t){
+    if(!t || t.length>3000){ return; }
+    var b=t.toLowerCase();
+    if(b.indexOf('r$')>-1 && b.indexOf('pix')>-1 && (b.indexOf('valor')>-1 || b.indexOf('gerei')>-1)){
+      var v=valor(t);
+      if(v>0){ ultimoValor=v; try{ sessionStorage.setItem('nl_fb_valor', String(v)); }catch(e){}
+        var kc='IC:'+v+':'+new Date().toDateString();
+        if(!jaFeito(kc)){ marcar(kc); fbq('track','InitiateCheckout',{value:v,currency:'BRL'}); } }
+    }
+    var u=usuario(t);
+    if(!u){ return; }
+    if(b.indexOf('teste grátis liberado')>-1){
+      var kl='L:'+u; if(!jaFeito(kl)){ marcar(kl); fbq('track','Lead',{content_name:'teste_gratis'}); }
+    } else if(b.indexOf('pagamento')>-1 && (b.indexOf('confirmado')>-1 || b.indexOf('caiu')>-1 || b.indexOf('aprovado')>-1)){
+      var kp='P:'+u;
+      if(!jaFeito(kp)){
+        var vv=ultimoValor; if(!vv){ try{ vv=parseFloat(sessionStorage.getItem('nl_fb_valor')||'0')||0; }catch(e){} }
+        marcar(kp); fbq('track','Purchase',{value:vv,currency:'BRL'});
+      }
+    }
+  }
+  var espera=null;
+  function varrer(){ espera=null; var ms=document.querySelectorAll('[id^="nl-"] .msg.liss'); ultimoValor=0; for(var i=0;i<ms.length;i++){ analisar(ms[i].innerText||ms[i].textContent||''); } }
+  var obs=new MutationObserver(function(){ if(espera){ clearTimeout(espera); } espera=setTimeout(varrer, 1200); });
+  function ligar(){ try{ obs.observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} }
+  if(document.body){ ligar(); } else { document.addEventListener('DOMContentLoaded', ligar); }
+})();
+</script>
