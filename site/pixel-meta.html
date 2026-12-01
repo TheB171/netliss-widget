@@ -32,6 +32,10 @@ fbq('track','PageView');
         var kc='IC:'+v+':'+new Date().toDateString();
         if(!jaFeito(kc)){ marcar(kc); fbq('track','InitiateCheckout',{value:v,currency:'BRL',content_name:'cobranca_gerada'}); } }
     }
+    if(b.indexOf('r$')>-1 && b.indexOf('pix')<0 && (b.indexOf('dias')>-1 || b.indexOf('mês')>-1 || b.indexOf('meses')>-1 || b.indexOf('ano')>-1)){
+      var kv='VP:'+new Date().toDateString();
+      if(!jaFeito(kv)){ marcar(kv); fbq('track','ViewContent',{content_name:'viu_precos',content_category:'planos'}); }
+    }
     var u=usuario(t);
     if(!u){ return; }
     if(b.indexOf('teste grátis liberado')>-1){
