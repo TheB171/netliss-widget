@@ -12,12 +12,28 @@ fbq('track','PageView');
   function valor(t){ var p=t.split('R$'); if(p.length<2){ return 0; } var s=primeiraPalavra(p[1]).split('.').join('').split(',').join('.'); var n=parseFloat(s); return isNaN(n) ? 0 : n; }
   // Conversou com a Liss = Lead (1 por pessoa a cada 30 dias). E-mail digitado vira correspondencia avancada (a Meta criptografa).
   var PIXEL='1088847870879372';
+  var HOOK='https://n8n.netliss.com/webhook/meta-id-2b836ad04332b8b0';
+  var UD={};
+  function lerId(){ try{ var o=JSON.parse(localStorage.getItem('netliss_id')||'null'); return (o && o.v) ? String(o.v) : ''; }catch(e){ return ''; } }
+  function cookie(n){ var p=('; '+document.cookie).split('; '+n+'='); return p.length>1 ? p[1].split(';')[0] : ''; }
+  function hex(buf){ var a=new Uint8Array(buf), h=''; for(var i=0;i<a.length;i++){ h+=('0'+a[i].toString(16)).slice(-2); } return h; }
+  var idPronto='';
+  function prepararId(){
+    var id=lerId(); if(!id || idPronto===id){ return; } idPronto=id;
+    try{ crypto.subtle.digest('SHA-256', new TextEncoder().encode(id.toLowerCase())).then(function(b){ UD.external_id=hex(b); try{ fbq('init', PIXEL, UD); }catch(e){} }); }catch(e){}
+  }
+  function enviarIdentidade(forcar){
+    var id=lerId(); if(!id){ return; }
+    var k='ID:'+id+':'+new Date().toDateString(); if(!forcar && jaFeito(k)){ return; } marcar(k);
+    try{ fetch(HOOK,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id_netliss:id,fbp:cookie('_fbp'),fbc:cookie('_fbc'),ua:navigator.userAgent,url:location.origin+location.pathname})}); }catch(e){}
+  }
   function aoEnviar(txt){
+    prepararId(); enviarIdentidade(false);
     txt=String(txt||''); if(!txt.trim()){ return; }
     var f=lerFeitos(); var ult=f['LEAD']||0;
     if(Date.now()-ult > 2592000000){ marcar('LEAD'); fbq('track','Lead',{content_name:'conversa_liss'}); }
     var w=primeiraPalavraComArroba(txt);
-    if(w && !jaFeito('EM:'+w)){ marcar('EM:'+w); try{ fbq('init', PIXEL, {em: w}); }catch(e){} }
+    if(w && UD.em!==w){ UD.em=w; try{ fbq('init', PIXEL, UD); }catch(e){} }
   }
   function primeiraPalavraComArroba(t){ var partes=t.split(' '); for(var i=0;i<partes.length;i++){ var x=partes[i].trim().toLowerCase(); if(x.indexOf('@')>0 && x.indexOf('.')>x.indexOf('@')){ return x; } } return ''; }
   document.addEventListener('click', function(ev){ try{ if(ev.target && ev.target.closest && ev.target.closest('#nl-enviar')){ var c=document.getElementById('nl-texto'); if(c){ aoEnviar(c.value); } } }catch(e){} }, true);
@@ -39,17 +55,17 @@ fbq('track','PageView');
     var u=usuario(t);
     if(!u){ return; }
     if(b.indexOf('teste grátis liberado')>-1){
-      var kl='L:'+u; if(!jaFeito(kl)){ marcar(kl); fbq('track','StartTrial',{content_name:'teste_gratis',value:0,currency:'BRL'}); }
+      var kl='L:'+u; if(!jaFeito(kl)){ marcar(kl); fbq('track','StartTrial',{content_name:'teste_gratis',value:0,currency:'BRL'},{eventID:'T:'+u}); enviarIdentidade(true); }
     } else if(b.indexOf('pagamento')>-1 && (b.indexOf('confirmado')>-1 || b.indexOf('caiu')>-1 || b.indexOf('aprovado')>-1)){
       var kp='P:'+u;
       if(!jaFeito(kp)){
         var vv=ultimoValor; if(!vv){ try{ vv=parseFloat(sessionStorage.getItem('nl_fb_valor')||'0')||0; }catch(e){} }
-        marcar(kp); fbq('track','Purchase',{value:vv,currency:'BRL',content_name:'plano_netliss'});
+        marcar(kp); fbq('track','Purchase',{value:vv,currency:'BRL',content_name:'plano_netliss'},{eventID:'P:'+u}); enviarIdentidade(true);
       }
     }
   }
   var espera=null;
-  function varrer(){ espera=null; var ms=document.querySelectorAll('[id^="nl-"] .msg.liss'); ultimoValor=0; for(var i=0;i<ms.length;i++){ analisar(ms[i].innerText||ms[i].textContent||''); } }
+  function varrer(){ espera=null; prepararId(); var ms=document.querySelectorAll('[id^="nl-"] .msg.liss'); ultimoValor=0; for(var i=0;i<ms.length;i++){ analisar(ms[i].innerText||ms[i].textContent||''); } }
   var obs=new MutationObserver(function(){ if(espera){ clearTimeout(espera); } espera=setTimeout(varrer, 1200); });
   function ligar(){ try{ obs.observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} }
   if(document.body){ ligar(); } else { document.addEventListener('DOMContentLoaded', ligar); }
