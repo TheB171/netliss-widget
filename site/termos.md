@@ -10,11 +10,13 @@ A Netliss LTDA, CNPJ 22.954.588/0001-55 ("Netliss"), oferece, pelo site www.netl
 
 A Netliss não é operadora de telefonia nem provedora de acesso à internet. É um Serviço de Valor Adicionado (SVA), previsto no art. 61 da Lei Geral de Telecomunicações (Lei nº 9.472/1997). O aplicativo usa a rede móvel da operadora do cliente apenas como meio de ligação até os servidores da Netliss; a internet sem limite de dados vem dos servidores da Netliss.
 
-Ao instalar o aplicativo, fazer o teste grátis ou contratar um plano, o cliente declara que leu e aceita estes Termos.
+Ao instalar o aplicativo, fazer o teste grátis ou contratar um plano, o cliente declara que leu e aceita estes Termos. A contratação é feita por maiores de 18 anos; menores só podem usar o serviço com a autorização e a responsabilidade dos pais ou responsáveis.
 
 ### 02. O que o cliente contrata
 
 O cliente contrata o acesso aos servidores da Netliss, por meio do aplicativo, com usuário, senha e configurações próprias, pelo prazo do plano.
+
+A licença de uso é pessoal, não exclusiva e vale só pelo prazo contratado. O aplicativo, os servidores, a marca e os conteúdos da Netliss pertencem à Netliss e são protegidos pelas leis de software (Lei nº 9.609/1998) e de propriedade industrial (Lei nº 9.279/1996).
 
 O caminho até os servidores é a rede da operadora escolhida pelo cliente. A Netliss informa os requisitos mínimos para esse caminho funcionar, mas não controla a rede da operadora.
 
@@ -44,7 +46,9 @@ Esses requisitos são informados no site e no atendimento antes do teste e da co
 
 O aplicativo e os servidores são os mesmos para todos os clientes, então uma falha da Netliss atinge todos ao mesmo tempo. Nesse caso, a Netliss avisa e trabalha para restabelecer o serviço em até 72 horas.
 
-Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, os dias parados são repostos no acesso do cliente que tinha plano ativo e pedir a reposição pela assistente virtual em até 30 dias depois que o serviço voltar.
+Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, o cliente que tinha plano ativo pode pedir, pela assistente virtual, em até 30 dias depois que o serviço voltar: a reposição dos dias parados no acesso ou, se preferir, a devolução do valor proporcional a esses dias (Código de Defesa do Consumidor, art. 20).
+
+Eventos externos e inevitáveis, como ordem de autoridade, falta geral de energia ou falha de fornecedores de infraestrutura, são caso fortuito ou força maior (Código Civil, art. 393). Neles, a Netliss avisa, trabalha para restabelecer o serviço e aplica a mesma regra de reposição, sem outras indenizações.
 
 ### 05. Responsabilidades do cliente
 
@@ -67,18 +71,20 @@ O teste serve para o cliente conhecer o serviço por completo antes de contratar
 ### 07. Contratação e pagamento
 
 - Os planos, prazos e preços em vigor são os informados no site e no atendimento no momento da contratação.
+- O preço total do plano é informado antes do pagamento, sem taxas escondidas.
 - O pagamento é feito por Pix ou cartão de crédito, processado pelo Mercado Pago.
 - O acesso é criado assim que o pagamento é aprovado e enviado na conversa e para o e-mail informado pelo cliente.
 - O prazo do plano começa a contar na criação do acesso.
 - O número de pessoas contratado é igual ao número de dispositivos que podem usar o acesso.
+- A contestação indevida de um pagamento já usado (chargeback) suspende o acesso até a regularização.
 
 ### 08. Desistência e reembolso
 
 O cliente só contrata depois de conhecer o serviço por completo no teste grátis: até 03 testes, em momentos diferentes, com acesso a tudo o que o plano oferece, sem cartão e sem pagamento antecipado. Os testes são gratuitos para o cliente, mas geram custos para a Netliss, e são a nossa forma de garantir que ninguém contrate sem conhecer.
 
-Por se tratar de serviço digital liberado na hora, assim que o pagamento é aprovado, e contratado depois de testado e aprovado pelo cliente, não realizamos reembolso por desistência após a contratação, ressalvados os direitos previstos no Código de Defesa do Consumidor. Nas raras exceções em que o reembolso for aprovado, a Netliss entra em contato pelo e-mail usado na compra para combinar prazos e condições, e o reembolso é feito em até 30 dias úteis.
+Por ser uma compra feita pela internet, o cliente pode desistir em até 07 dias, contados do pagamento aprovado, como garante o art. 49 do Código de Defesa do Consumidor. O pedido é feito pela assistente virtual no site www.netliss.com, que confirma o recebimento na hora. O acesso é encerrado no momento do pedido, e a Netliss solicita ao Mercado Pago a devolução do valor pelo mesmo meio de pagamento; o prazo para o dinheiro voltar depende do meio usado (Pix ou cartão).
 
-Falhas de responsabilidade da Netliss são tratadas conforme o item 04.
+Depois desses 07 dias não há reembolso por desistência. Falhas de responsabilidade da Netliss são tratadas conforme o item 04.
 
 ### 09. Cancelamento
 
@@ -86,17 +92,19 @@ Não há fidelidade nem multa. Os planos não renovam sozinhos: quando o prazo t
 
 ### 10. Suporte e atendimento
 
-O suporte e o atendimento são feitos exclusivamente pelo site www.netliss.com, com a assistente virtual da Netliss, 24 horas por dia. Quando a assistente não tiver a solução, ela abre um chamado interno, e a equipe responde por e-mail e, eventualmente, por WhatsApp, de segunda a sexta, das 09h às 18h.
+O suporte e o atendimento são feitos exclusivamente pelo site www.netliss.com, com a assistente virtual da Netliss, 24 horas por dia. Quando a assistente não tiver a solução, ela abre um chamado interno, e a equipe responde por e-mail e, eventualmente, por WhatsApp, de segunda a sexta, das 09h às 18h, em até 05 dias. Pedidos de informação, reclamação, suspensão ou cancelamento seguem esse mesmo caminho.
+
+O e-mail informado pelo cliente é o canal oficial de comunicação da Netliss com ele; avisos gerais também são dados no aplicativo.
 
 ### 11. Uso proibido
 
 - Revender ou repassar o acesso sem autorização da Netliss.
 - Usar o mesmo acesso em mais dispositivos do que o número de pessoas contratado.
 - Usar o aplicativo com o Wi-Fi ligado. O serviço é feito para os dados móveis; com Wi-Fi ligado, o funcionamento não é garantido e não há suporte.
-- Usar o serviço para qualquer atividade ilegal.
+- Usar o serviço para qualquer atividade ilegal, para violar direitos de terceiros, enviar spam ou atacar sistemas.
 - Tentar copiar, alterar ou explorar o aplicativo ou os servidores da Netliss.
 
-O uso proibido não tem suporte e pode levar à suspensão do acesso, sem reembolso.
+O uso proibido não tem suporte e pode levar à suspensão do acesso, sem reembolso. O cliente responde, civil e criminalmente, pelo uso que fizer do serviço e pelos danos que causar à Netliss ou a terceiros. A Netliss colabora com as autoridades quando houver ordem judicial ou exigência legal.
 
 Compartilhar a conexão do celular com outros aparelhos do próprio cliente (roteamento) é possível, mas sem suporte técnico.
 
@@ -107,7 +115,7 @@ O revendedor é um cliente que contrata vários acessos de uma vez, a partir da 
 - O revendedor segue estes Termos como qualquer cliente. Os requisitos, as responsabilidades e os usos proibidos valem para ele e para os acessos que ele repassa.
 - O revendedor não pode oferecer os acessos por preço menor do que o praticado pela Netliss no site para o mesmo prazo.
 - O revendedor vende em nome próprio. Ele não pode se apresentar como a Netliss nem prometer o que estes Termos não garantem, como funcionamento em iPhone, com Wi-Fi ou em operadora não compatível.
-- O revendedor atende os próprios clientes. As dúvidas dele são tiradas com a assistente virtual da Netliss.
+- O revendedor atende os próprios clientes e responde perante eles pelas condições que oferecer. As dúvidas dele são tiradas com a assistente virtual da Netliss.
 - A revenda é paga por mês, pela quantidade de acessos contratada. Sem o pagamento no prazo, a revenda é suspensa e os acessos ligados a ela deixam de funcionar.
 
 O descumprimento destas regras permite à Netliss encerrar as condições de revenda.
@@ -120,9 +128,11 @@ O tratamento dos dados do cliente segue a Política de Privacidade e Cookies da 
 
 A Netliss pode atualizar estes Termos. A versão em vigor fica sempre no site, com a data da última atualização. Planos já contratados seguem as condições da data da contratação.
 
+Se alguma regra destes Termos for considerada inválida, as demais continuam valendo (Código Civil, art. 184). Deixar de exigir uma regra em algum momento não significa abrir mão dela.
+
 ### 15. Foro
 
-Fica eleito o foro do domicílio do cliente, como garante o Código de Defesa do Consumidor.
+Estes Termos seguem as leis brasileiras. Fica eleito o foro do domicílio do cliente, como garante o Código de Defesa do Consumidor.
 
 ## Política de Privacidade {#privacidade}
 
@@ -161,7 +171,9 @@ Alguns desses serviços guardam dados fora do Brasil, com as garantias do art. 3
 
 ### 03. Por quanto tempo guardamos
 
-Pelo tempo necessário para as finalidades acima e para cumprir obrigações legais. O titular pode pedir a exclusão dos seus dados a qualquer momento, como explica o item 04.
+Pelo tempo necessário para as finalidades acima e para cumprir obrigações legais, como os prazos fiscais e a guarda de registros de acesso exigida pelo Marco Civil da Internet (Lei nº 12.965/2014). Esses registros ficam em sigilo e só são entregues mediante ordem judicial.
+
+O titular pode pedir a exclusão dos seus dados a qualquer momento, como explica o item 04, exceto dos que a lei obriga a guardar.
 
 ### 04. Direitos do titular
 
@@ -171,7 +183,7 @@ O pedido é feito pela assistente virtual no site www.netliss.com, que abre um c
 
 ### 05. Segurança
 
-Os dados ficam em sistemas com acesso restrito à equipe da Netliss. Nenhum sistema é 100% à prova de falhas; se houver um incidente que possa causar risco ou dano relevante ao titular, ele e a ANPD serão avisados, como manda a lei.
+O serviço não é direcionado a menores de 18 anos. Os dados ficam em sistemas com acesso restrito à equipe da Netliss. Nenhum sistema é 100% à prova de falhas; se houver um incidente que possa causar risco ou dano relevante ao titular, ele e a ANPD serão avisados, como manda a lei.
 
 ## Política de Cookies {#cookies}
 

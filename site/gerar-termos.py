@@ -64,10 +64,9 @@ css = """
 #nl-legal{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:99999;scroll-behavior:smooth;background:#050505;background-image:radial-gradient(900px 420px at 50% -120px,rgba(175,255,0,.07),transparent 70%);color:#c9c9c9;font-family:Montserrat,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.75;font-size:15px;padding:56px 20px 80px;-webkit-font-smoothing:antialiased}
 #nl-legal *{box-sizing:border-box}
 #nl-legal .w{max-width:860px;margin:0 auto}
-#nl-legal .cab{display:flex;align-items:center;gap:18px;margin:0 0 30px}
-#nl-legal .cab img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.6)}
-#nl-legal .cab .mc{font-weight:800;letter-spacing:.18em;font-size:13px;color:#fff}
-#nl-legal .cab .mc span{display:block;font-weight:500;letter-spacing:.04em;font-size:12px;color:#8a8a8a;margin-top:2px}
+#nl-legal .cab{margin:0 0 34px}
+#nl-legal .cab a{display:inline-block;border:0}
+#nl-legal .cab img{display:block;width:210px;height:auto}
 #nl-legal h1{color:#fff;font-size:34px;font-weight:800;margin:0 0 10px;line-height:1.2;letter-spacing:-.01em}
 #nl-legal .sub{color:#8f8f8f;margin:0 0 40px;font-size:14px}
 #nl-legal .lk{color:#fff;text-decoration:none;border-bottom:1px solid rgba(175,255,0,.55)}
@@ -90,15 +89,15 @@ css = """
 #nl-legal .vt a{display:inline-block;color:#a9a9a9;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.03em;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 14px;transition:color .2s,border-color .2s}
 #nl-legal .vt a:hover{color:#fff;border-color:rgba(175,255,0,.7)}
 #nl-legal .rod{color:#6f6f6f;font-size:12.5px;text-align:center;margin:36px 0 0}
-@media(max-width:640px){#nl-legal{font-size:14.5px;padding:34px 14px 60px}#nl-legal h1{font-size:26px}#nl-legal h2{font-size:20px}#nl-legal .doc{padding:6px 20px 30px;border-radius:18px}#nl-legal table{font-size:12.5px}#nl-legal .cab img{width:48px;height:48px}}
+@media(max-width:640px){#nl-legal{font-size:14.5px;padding:34px 14px 60px}#nl-legal h1{font-size:26px}#nl-legal h2{font-size:20px}#nl-legal .doc{padding:6px 20px 30px;border-radius:18px}#nl-legal table{font-size:12.5px}#nl-legal .cab img{width:170px}}
 """
 
-img = f'<img src="data:image/png;base64,{logo}" alt="Netliss">' if logo else ''
+img = '<a href="https://www.netliss.com"><img src="__LOGO_NETLISS__" alt="Netliss: internet ilimitada para celular"></a>'
 doc = '\n'.join(out)
 pagina = f"""<div id="nl-legal">
 <style>{css}</style>
 <div class="w">
-<div class="cab">{img}<div class="mc">NETLISS<span>Internet ilimitada para celular</span></div></div>
+<div class="cab">{img}</div>
 <h1>Termos de Uso, Privacidade e Cookies</h1>
 <p class="sub">Netliss LTDA · CNPJ 22.954.588/0001-55 · Dúvidas: fale com a nossa assistente virtual em {SITE}</p>
 <div class="doc">
