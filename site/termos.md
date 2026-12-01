@@ -1,10 +1,12 @@
 ## Termos de Uso {#termos}
 
-Última atualização: 30/11/2026
+Última atualização: 01/12/2026
 
 ### 01. Quem somos
 
-A Netliss LTDA, CNPJ 22.954.588/0001-55 ("Netliss"), oferece, pelo site www.netliss.com, a licença de uso do aplicativo Netliss para dispositivos Android, com acesso aos servidores da Netliss pelo prazo contratado. Com o aplicativo da Netliss conectado aos servidores, o cliente navega na internet sem limite de dados.
+A Netliss LTDA, CNPJ 22.954.588/0001-55 ("Netliss"), oferece, pelo site www.netliss.com, internet móvel ilimitada por meio da licença de uso do aplicativo Netliss para dispositivos Android, com acesso aos servidores da Netliss pelo prazo contratado. Com o aplicativo da Netliss conectado aos servidores, o cliente navega na internet sem limite de dados.
+
+"Ilimitada" quer dizer sem limite de volume de dados: não há franquia nem corte por consumo. A velocidade e a estabilidade da navegação dependem da rede da operadora no local onde o cliente está.
 
 A Netliss não é operadora de telefonia nem provedora de acesso à internet. É um Serviço de Valor Adicionado (SVA), previsto no art. 61 da Lei Geral de Telecomunicações (Lei nº 9.472/1997). O aplicativo usa a rede móvel da operadora do cliente apenas como meio de ligação até os servidores da Netliss; a internet sem limite de dados vem dos servidores da Netliss.
 
@@ -14,7 +16,9 @@ Ao instalar o aplicativo, fazer o teste grátis ou contratar um plano, o cliente
 
 O cliente contrata o acesso aos servidores da Netliss, por meio do aplicativo, com usuário, senha e configurações próprias, pelo prazo do plano.
 
-O caminho até os servidores é a rede da operadora escolhida pelo cliente. A Netliss informa os requisitos mínimos para esse caminho funcionar, mas não controla a rede da operadora. Por isso, a Netliss não garante a conexão quando os requisitos não estão cumpridos.
+O caminho até os servidores é a rede da operadora escolhida pelo cliente. A Netliss informa os requisitos mínimos para esse caminho funcionar, mas não controla a rede da operadora.
+
+A Netliss garante o que está sob o seu controle: o aplicativo e os servidores, conforme o item 04. A cobertura, a velocidade, a estabilidade e as regras da rede da operadora não são garantidas pela Netliss, em nenhuma situação.
 
 ### 03. Requisitos mínimos
 
@@ -40,17 +44,17 @@ Esses requisitos são informados no site e no atendimento antes do teste e da co
 
 O aplicativo e os servidores são os mesmos para todos os clientes, então uma falha da Netliss atinge todos ao mesmo tempo. Nesse caso, a Netliss avisa e trabalha para restabelecer o serviço em até 72 horas.
 
-Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, os dias parados são repostos no acesso de quem tinha plano ativo, sem necessidade de pedido.
+Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, os dias parados são repostos no acesso do cliente que tinha plano ativo e pedir a reposição pela assistente virtual em até 30 dias depois que o serviço voltar.
 
 ### 05. Responsabilidades do cliente
 
-- Cumprir os requisitos mínimos do item 03 durante todo o prazo contratado.
+- Cumprir os requisitos mínimos do item 03 durante todo o prazo contratado e se adaptar a eles quando mudarem, por exemplo trocando de operadora.
 - Seguir as orientações do suporte, como testar todas as opções da operadora no aplicativo e usar o modo avião, entre outras.
 - Guardar o usuário e a senha e informar um e-mail correto, porque o acesso é enviado e recuperado por ele.
 
-A Netliss não se responsabiliza por problemas no aparelho, no chip, no plano ou na rede da operadora do cliente, nem pela perda do usuário e da senha: o site ajuda a recuperar o acesso, mas guardar esses dados é responsabilidade do cliente. Quando o serviço funciona para os demais clientes e não funciona para um cliente específico, a causa está fora da Netliss. Bloqueios, limitações ou instabilidades da operadora são fatos de terceiros, que afastam a responsabilidade da Netliss (Código de Defesa do Consumidor, art. 14, § 3º, II).
+A Netliss não se responsabiliza por problemas no aparelho, no chip, no plano ou na rede da operadora do cliente, por nada que fuja do seu controle direto, nem pela perda do usuário e da senha: o site ajuda a recuperar o acesso, mas guardar esses dados é responsabilidade do cliente. Quando o serviço funciona para os demais clientes e não funciona para um cliente específico, a causa está fora da Netliss. Bloqueios, limitações ou instabilidades da operadora são fatos de terceiros, que afastam a responsabilidade da Netliss (Código de Defesa do Consumidor, art. 14, § 3º, II).
 
-Ainda assim, o suporte orienta o cliente a tentar resolver, sem que isso signifique assumir responsabilidade pelo problema.
+Ainda assim, o suporte orienta o cliente para tentar resolver.
 
 A Netliss não responde por perdas causadas por fatores fora do seu controle, como negócios ou compromissos perdidos por falta de conexão da operadora.
 
@@ -64,7 +68,7 @@ O teste serve para o cliente conhecer o serviço por completo antes de contratar
 
 - Os planos, prazos e preços em vigor são os informados no site e no atendimento no momento da contratação.
 - O pagamento é feito por Pix ou cartão de crédito, processado pelo Mercado Pago.
-- Ao contratar depois de testar, o cliente pede o início imediato do serviço. O acesso é criado assim que o pagamento é aprovado e enviado na conversa e para o e-mail informado pelo cliente.
+- O acesso é criado assim que o pagamento é aprovado e enviado na conversa e para o e-mail informado pelo cliente.
 - O prazo do plano começa a contar na criação do acesso.
 - O número de pessoas contratado é igual ao número de dispositivos que podem usar o acesso.
 
@@ -72,7 +76,7 @@ O teste serve para o cliente conhecer o serviço por completo antes de contratar
 
 O cliente só contrata depois de conhecer o serviço por completo no teste grátis: até 03 testes, em momentos diferentes, com acesso a tudo o que o plano oferece, sem cartão e sem pagamento antecipado. Os testes são gratuitos para o cliente, mas geram custos para a Netliss, e são a nossa forma de garantir que ninguém contrate sem conhecer.
 
-Por se tratar de serviço digital de execução imediata, liberado na hora a pedido do cliente depois de testado e aprovado por ele, não realizamos reembolso por desistência após a contratação, ressalvados os direitos previstos no Código de Defesa do Consumidor. Nas raras exceções em que o reembolso for aprovado, a Netliss entra em contato pelo e-mail usado na compra para combinar prazos e condições, e o reembolso é feito em até 30 dias úteis.
+Por se tratar de serviço digital liberado na hora, assim que o pagamento é aprovado, e contratado depois de testado e aprovado pelo cliente, não realizamos reembolso por desistência após a contratação, ressalvados os direitos previstos no Código de Defesa do Consumidor. Nas raras exceções em que o reembolso for aprovado, a Netliss entra em contato pelo e-mail usado na compra para combinar prazos e condições, e o reembolso é feito em até 30 dias úteis.
 
 Falhas de responsabilidade da Netliss são tratadas conforme o item 04.
 
@@ -96,21 +100,33 @@ O uso proibido não tem suporte e pode levar à suspensão do acesso, sem reembo
 
 Compartilhar a conexão do celular com outros aparelhos do próprio cliente (roteamento) é possível, mas sem suporte técnico.
 
-### 12. Dados pessoais
+### 12. Revendedores
+
+O revendedor é um cliente que contrata vários acessos de uma vez, a partir da quantidade mínima informada no atendimento, e por isso paga menos por acesso. A revenda só é permitida com autorização da Netliss.
+
+- O revendedor segue estes Termos como qualquer cliente. Os requisitos, as responsabilidades e os usos proibidos valem para ele e para os acessos que ele repassa.
+- O revendedor não pode oferecer os acessos por preço menor do que o praticado pela Netliss no site para o mesmo prazo.
+- O revendedor vende em nome próprio. Ele não pode se apresentar como a Netliss nem prometer o que estes Termos não garantem, como funcionamento em iPhone, com Wi-Fi ou em operadora não compatível.
+- O revendedor atende os próprios clientes. As dúvidas dele são tiradas com a assistente virtual da Netliss.
+- A revenda é paga por mês, pela quantidade de acessos contratada. Sem o pagamento no prazo, a revenda é suspensa e os acessos ligados a ela deixam de funcionar.
+
+O descumprimento destas regras permite à Netliss encerrar as condições de revenda.
+
+### 13. Dados pessoais
 
 O tratamento dos dados do cliente segue a Política de Privacidade e Cookies da Netliss, que faz parte destes Termos.
 
-### 13. Alterações destes Termos
+### 14. Alterações destes Termos
 
 A Netliss pode atualizar estes Termos. A versão em vigor fica sempre no site, com a data da última atualização. Planos já contratados seguem as condições da data da contratação.
 
-### 14. Foro
+### 15. Foro
 
 Fica eleito o foro do domicílio do cliente, como garante o Código de Defesa do Consumidor.
 
 ## Política de Privacidade {#privacidade}
 
-Última atualização: 30/11/2026
+Última atualização: 01/12/2026
 
 A Netliss LTDA, CNPJ 22.954.588/0001-55, coleta só os dados necessários para atender, liberar o teste, vender e dar suporte, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Não pedimos CPF e não vendemos dados de ninguém.
 
@@ -125,6 +141,7 @@ A Netliss LTDA, CNPJ 22.954.588/0001-55, coleta só os dados necessários para a
 | Identificador do navegador e do aparelho | Controlar o limite de 03 testes grátis e evitar fraude | Legítimo interesse |
 | Status e valor do pagamento | Liberar o acesso depois do pagamento aprovado | Execução de contrato |
 | Origem da visita e uso do site (cookies de análise) | Medir anúncios e melhorar o site | Consentimento |
+| Identificador de anúncios da Meta, endereço IP e navegador | Informar à Meta, pelos servidores da Netliss, quem ficou com o teste online e quem comprou, para medir os anúncios. Só de quem aceitou os cookies de análise e anúncios | Consentimento |
 
 Os dados do cartão e do Pix ficam com o Mercado Pago; a Netliss não tem acesso a eles.
 
@@ -136,7 +153,7 @@ Só com os serviços que fazem a Netliss funcionar, e só o necessário para cad
 - Anthropic: inteligência artificial da assistente virtual.
 - Contabo: hospedagem dos servidores.
 - Google: planilhas internas, Tag Manager e medição de anúncios.
-- Meta (Facebook e Instagram): medição de anúncios.
+- Meta (Facebook e Instagram): medição de anúncios, pelo site e pelos servidores da Netliss.
 - Microsoft Clarity: análise de como o site é usado.
 - Brevo: envio de e-mails.
 
