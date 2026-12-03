@@ -21,13 +21,14 @@ for (let pg = 1; pg <= 10; pg++) {
   if (parar || !(r.body && r.body.has_more)) break;
 }
 const f = d => new Date(d * 1000).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }).slice(0, 17);
+const dbgKeys = convs.length ? Object.keys(convs[0]).join(',') : '';
 const out = []; let primeiroErro = 0, ultimoErro = 0;
 for (const c of convs) {
   if (c.from_source === 'console' || c.from_account_id) continue;
-  const id = (c.inputs && c.inputs.id_netliss) || '';
-  if (/diag-claude|TESTE-CLAUDE/i.test(id)) continue;
   const r = await req({ method: 'GET', url: BASE + '/console/api/apps/' + APP + '/chat-messages?conversation_id=' + c.id + '&limit=100', headers: hdr });
   const ms = ((r.body && r.body.data) || []).sort((a, b) => a.created_at - b.created_at);
+  const id = (c.inputs && c.inputs.id_netliss) || ((ms.find(m => m.inputs && m.inputs.id_netliss) || {}).inputs || {}).id_netliss || '';
+  if (/diag-claude|TESTE-CLAUDE/i.test(id)) continue;
   const ruim = m => m.status === 'error' || /api key|completion_request_error/i.test(String(m.error || ''));
   const erros = ms.filter(ruim); if (!erros.length) continue;
   const ult = erros[erros.length - 1].created_at;
@@ -44,4 +45,4 @@ for (const c of convs) {
   });
 }
 out.sort((a, b) => (a.quando < b.quando ? -1 : 1));
-return [{ json: { total: out.length, primeiro_erro: primeiroErro ? f(primeiroErro) : '', ultimo_erro: ultimoErro ? f(ultimoErro) : '', pessoas: out } }];
+return [{ json: { dbgKeys, total: out.length, primeiro_erro: primeiroErro ? f(primeiroErro) : '', ultimo_erro: ultimoErro ? f(ultimoErro) : '', pessoas: out } }];
