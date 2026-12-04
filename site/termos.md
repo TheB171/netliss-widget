@@ -10,23 +10,25 @@ A Netliss LTDA, CNPJ 22.954.588/0001-55 ("Netliss"), oferece, pelo site www.netl
 
 A Netliss não é operadora de telefonia nem provedora de acesso à internet. É um Serviço de Valor Adicionado (SVA), previsto no art. 61 da Lei Geral de Telecomunicações (Lei nº 9.472/1997). O aplicativo usa a rede móvel da operadora do cliente apenas como meio de ligação até os servidores da Netliss; a internet sem limite de dados vem dos servidores da Netliss.
 
-Ao instalar o aplicativo, fazer o teste grátis ou contratar um plano, o cliente declara que leu e aceita estes Termos. A contratação é feita por maiores de 18 anos; menores só podem usar o serviço com a autorização e a responsabilidade dos pais ou responsáveis.
+Ao instalar o aplicativo, fazer o teste grátis ou contratar um plano, o cliente declara que leu e aceita estes Termos. A contratação é feita por maiores de 18 anos. Quem contrata declara ter essa idade; o uso por menores é de responsabilidade dos pais ou responsáveis.
 
 ### 02. O que o cliente contrata
 
 O cliente contrata o acesso aos servidores da Netliss, por meio do aplicativo, com usuário, senha e configurações próprias, pelo prazo do plano.
 
-A licença de uso é pessoal, não exclusiva e vale só pelo prazo contratado. O aplicativo, os servidores, a marca e os conteúdos da Netliss pertencem à Netliss e são protegidos pelas leis de software (Lei nº 9.609/1998) e de propriedade industrial (Lei nº 9.279/1996).
+O direito de uso é pessoal, intransferível e vale só pelo prazo contratado. A Netliss monta o serviço com tecnologia e infraestrutura de fornecedores licenciados por ela e entrega tudo com a sua marca. O nome, a marca e a identidade visual da Netliss são da Netliss e não podem ser copiados nem usados por terceiros.
 
 O caminho até os servidores é a rede da operadora escolhida pelo cliente. A Netliss informa os requisitos mínimos para esse caminho funcionar, mas não controla a rede da operadora.
 
-A Netliss garante o que está sob o seu controle: o aplicativo e os servidores, conforme o item 04. A cobertura, a velocidade, a estabilidade e as regras da rede da operadora não são garantidas pela Netliss, em nenhuma situação.
+A Netliss garante o que está sob o seu controle: o aplicativo e os servidores, conforme o item 04. A cobertura, a velocidade e a estabilidade da rede da operadora não são garantidas pela Netliss, em nenhuma situação.
+
+O chip, o plano e o contrato do cliente com a operadora são uma relação só entre ele e a operadora. A Netliss não faz parte desse contrato e não responde por nenhuma medida que a operadora tome sobre a linha do cliente, como bloqueio ou suspensão.
 
 ### 03. Requisitos mínimos
 
 - Celular Android. O aplicativo não funciona em iPhone.
 - Chip TIM ou Intercel, pré ou pós-pago, ou chip Vivo ou Claro pós-pago. Plano controle conta como pós-pago.
-- Rede da operadora utilizável: no pós-pago, com a fatura em dia; no pré-pago, com recarga quando a rede deixar de levar o aparelho até os servidores.
+- Rede da operadora utilizável: no pós-pago, com a fatura em dia; no pré-pago, com recarga quando a rede deixar de levar o aparelho até os servidores. Quando a recarga for necessária, o atendimento no site orienta.
 - Dados móveis ligados e Wi-Fi desligado enquanto usa o aplicativo.
 
 O aplicativo conectar é o que confirma que os requisitos estão cumpridos naquele momento e lugar. A mensagem "procurando rede utilizável" indica que a rede da operadora não está levando o aparelho até os servidores. Isso pode acontecer mesmo com sinal, ligações e internet da operadora funcionando. As causas mais comuns são local com rede fraca ou com interferência, saldo de recarga expirado, fatura em atraso ou bloqueio da operadora. A Netliss não é responsável por bloqueios feitos pela operadora.
@@ -46,9 +48,9 @@ Esses requisitos são informados no site e no atendimento antes do teste e da co
 
 O aplicativo e os servidores são os mesmos para todos os clientes, então uma falha da Netliss atinge todos ao mesmo tempo. Nesse caso, a Netliss avisa e trabalha para restabelecer o serviço em até 72 horas.
 
-Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, o cliente que tinha plano ativo pode pedir, pela assistente virtual, em até 30 dias depois que o serviço voltar: a reposição dos dias parados no acesso ou, se preferir, a devolução do valor proporcional a esses dias (Código de Defesa do Consumidor, art. 20).
+Quando uma falha geral da Netliss, avisada por ela, passar de 72 horas, os dias parados são repostos no acesso do cliente que tinha plano ativo e pedir a reposição pela assistente virtual em até 30 dias depois que o serviço voltar.
 
-Eventos externos e inevitáveis, como ordem de autoridade, falta geral de energia ou falha de fornecedores de infraestrutura, são caso fortuito ou força maior (Código Civil, art. 393). Neles, a Netliss avisa, trabalha para restabelecer o serviço e aplica a mesma regra de reposição, sem outras indenizações.
+Quando a falha vier de algo que a Netliss não tem como evitar, como ordem de juiz ou governo, apagão geral ou pane em fornecedor de infraestrutura (caso fortuito ou força maior, Código Civil, art. 393), a Netliss avisa, trabalha para restabelecer o serviço e repõe os dias da mesma forma, sem outras indenizações.
 
 ### 05. Responsabilidades do cliente
 
@@ -82,9 +84,9 @@ O teste serve para o cliente conhecer o serviço por completo antes de contratar
 
 O cliente só contrata depois de conhecer o serviço por completo no teste grátis: até 03 testes, em momentos diferentes, com acesso a tudo o que o plano oferece, sem cartão e sem pagamento antecipado. Os testes são gratuitos para o cliente, mas geram custos para a Netliss, e são a nossa forma de garantir que ninguém contrate sem conhecer.
 
-Por ser uma compra feita pela internet, o cliente pode desistir em até 07 dias, contados do pagamento aprovado, como garante o art. 49 do Código de Defesa do Consumidor. O pedido é feito pela assistente virtual no site www.netliss.com, que confirma o recebimento na hora. O acesso é encerrado no momento do pedido, e a Netliss solicita ao Mercado Pago a devolução do valor pelo mesmo meio de pagamento; o prazo para o dinheiro voltar depende do meio usado (Pix ou cartão).
+O direito de desistência de 07 dias das compras pela internet (art. 49 do Código de Defesa do Consumidor) é respeitado: o pedido é feito só pela assistente virtual no site www.netliss.com, dentro de 07 dias do pagamento aprovado. O acesso é encerrado no momento do pedido, e a devolução é solicitada ao Mercado Pago pelo mesmo meio de pagamento.
 
-Depois desses 07 dias não há reembolso por desistência. Falhas de responsabilidade da Netliss são tratadas conforme o item 04.
+Pedidos de desistência repetidos, de quem contrata, usa o serviço e desiste seguidas vezes, configuram abuso de direito (Código Civil, art. 187) e não serão aceitos. Depois de 07 dias, não há reembolso por desistência. Falhas de responsabilidade da Netliss seguem o item 04.
 
 ### 09. Cancelamento
 
