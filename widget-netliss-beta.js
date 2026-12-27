@@ -3748,7 +3748,7 @@ function nlLissCredenciais(txt){
   if(u && sh && u.length >= 4 && sh.length >= 4){
     NL.copiaUser = u; NL.copiaSenha = sh; NL.lissCopiar = true; nlFichaGravar({ testou: 1, testeEm: Date.now() });
     // teste grátis entregue: guarda a hora para a Liss puxar a conversa quando o cliente voltar ao chat
-    if(/teste gr[aá]tis liberado/i.test(txt)){ nlFichaGravar({ testeLissEm: Date.now() }); }
+    if(/teste gr[aá]tis liberado/i.test(txt)){ nlFichaGravar({ testeLissEm: Date.now(), testeUser: u }); setTimeout(nlTesteVigiar, 45000); }
   }
 }
 // ---------- VOLTA DEPOIS DO TESTE ----------
@@ -3771,6 +3771,8 @@ function nlLissRetornoTeste(origem){
       var f2 = nlFichaLer();
       if(f2.retornoFeito === t || (f2.clienteEm || 0) > t){ return; }
       nlFichaGravar({ retornoFeito: t });
+      // o painel ja mostrou o teste conectado: a volta vira o aviso de "conectou" (vai direto para a venda)
+      if(f2.testeConectou === t && f2.conectouAvisado !== t){ nlFichaGravar({ conectouAvisado: t }); nlLissResponder(NL_AVISO_CONECTOU); return; }
       var dd = function(n){ return n < 10 ? "0" + n : String(n); };
       var quando = min < 60 ? (dd(min) + " minutos") : (dd(Math.round(min / 60)) + " hora(s)");
       nlLissResponder("[AVISO DO SISTEMA - não foi o cliente que escreveu] O cliente voltou ao chat " + quando + " depois de receber o teste grátis e ainda não disse nada. Puxe a conversa com UMA mensagem curta e calorosa" + (min >= 60 ? ": o teste de 01 hora já acabou; pergunte se ele conseguiu conectar e o que achou (se não conseguiu avaliar, ofereça outro teste)." : ": pergunte se já conectou."));
@@ -3781,6 +3783,50 @@ function nlLissRetornoTeste(origem){
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible"){ setTimeout(function(){ nlLissRetornoTeste("aba"); }, 700); }
 });
+// ---------- TESTE CONECTOU (aviso na hora) ----------
+// Dado real (dez/2026): quem conecta no teste quase sempre some sem voltar ao chat.
+// Depois de liberar o teste, o chat confere no painel (checkuser publico) se o usuario de teste ficou online.
+// Conectou: se o cliente esta com o site aberto, a Liss fala na hora ("Conectou! Quer garantir?");
+// se ele esta no app, o aviso fica guardado e sai quando ele voltar para a aba. Uma vez so por teste.
+var NL_CHECKUSER = "https://painel.netliss.shop/checkuser/dtunnel/";
+var NL_AVISO_CONECTOU = "[AVISO DO SISTEMA - não foi o cliente que escreveu] O teste grátis do cliente CONECTOU: o usuário de teste apareceu online no nosso servidor. Comemore numa frase curta e já ofereça o plano para ele garantir a internet, com UMA pergunta só (ex.: \"Conectou! 🎉 Agora a sua internet não acaba mais. Quer garantir os 30 dias por R$24,90?\"). Se ele já disse que conectou e você já ofereceu o plano, não repita: siga de onde parou.";
+function nlTesteAvisarConectou(){
+  try{
+    var f = nlFichaLer(), t = f.testeLissEm || 0;
+    if(!t || f.testeConectou !== t || f.conectouAvisado === t){ return; }
+    if(f.comprou && f.comprou > t){ return; }
+    if(NL.encerrado || NL.pedidoRef || document.visibilityState !== "visible"){ return; }
+    if(NL.aguardando || NL.lissPensando || !NL.difyConv){ setTimeout(nlTesteAvisarConectou, 4000); return; }
+    // cliente digitando ou acabou de escrever: espera um pouco para nao atropelar
+    if((f.clienteEm || 0) > Date.now() - 20000){ setTimeout(nlTesteAvisarConectou, 15000); return; }
+    nlFichaGravar({ conectouAvisado: t, retornoFeito: t });
+    if(!NL.aberto){ try{ nlAbrirChat("teste_conectou"); }catch(e){} setTimeout(function(){ nlLissResponder(NL_AVISO_CONECTOU); }, 1800); }
+    else { nlLissResponder(NL_AVISO_CONECTOU); }
+  }catch(e){}
+}
+async function nlTesteVigiar(){
+  try{
+    clearTimeout(NL.testeTimer);
+    var f = nlFichaLer(), t = f.testeLissEm || 0, u = f.testeUser || "";
+    if(!t || !u || f.testeConectou === t){ if(t && f.testeConectou === t){ nlTesteAvisarConectou(); } return; }
+    if(f.comprou && f.comprou > t){ return; }
+    var passou = Date.now() - t;
+    if(passou > 4500000){ return; } // 01 hora de teste + folga
+    var r = null;
+    try{ var resp = await fetch(NL_CHECKUSER + encodeURIComponent(u), { cache: "no-store" }); r = await resp.json(); }catch(e){ r = null; }
+    if(r && Number(r.count_connections) > 0){
+      nlFichaGravar({ testeConectou: t });
+      nlTesteAvisarConectou();
+      return;
+    }
+    NL.testeTimer = setTimeout(nlTesteVigiar, 30000);
+  }catch(e){}
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible"){ setTimeout(nlTesteAvisarConectou, 900); }
+});
+(function(){ try{ var f = nlFichaLer(); if(f.testeLissEm && f.testeUser && f.testeConectou !== f.testeLissEm && Date.now() - f.testeLissEm < 4500000){ setTimeout(nlTesteVigiar, 5000); } }catch(e){} })();
+
 // Botões "Copiar usuário" e "Copiar senha" logo abaixo das credenciais, no mesmo balão (teste e compra).
 // O valor fica no próprio botão, então continua funcionando se o cliente recarregar a página.
 function nlCredInline(bloco, html){
